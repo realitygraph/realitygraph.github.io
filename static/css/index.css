@@ -1,0 +1,434 @@
+body {
+  font-family: 'Noto Sans', sans-serif;
+}
+
+.footer .icon-link {
+    font-size: 25px;
+    color: #000;
+}
+
+.link-block a {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.teaser .hero-body {
+  padding-top: 0;
+  padding-bottom: 3rem;
+}
+
+.teaser {
+  font-family: 'Google Sans', sans-serif;
+}
+
+.publication-title {
+    font-family: 'Google Sans', sans-serif;
+}
+
+.publication-authors {
+    font-family: 'Google Sans', sans-serif;
+}
+
+.publication-authors a {
+   color: hsl(204, 86%, 53%) !important;
+}
+
+.publication-authors a:hover {
+    text-decoration: underline;
+}
+
+.author-block {
+  display: inline-block;
+}
+
+/* ------------------------------------------------------------------ */
+/* Project-page additions                                              */
+/* ------------------------------------------------------------------ */
+
+.section-alt {
+  background: #f7f8fa;
+}
+
+.publication-links .link-block {
+  display: inline-block;
+  margin: 0.25rem;
+}
+
+/* Venue line under the title */
+.publication-venue-line {
+  font-family: 'Google Sans', sans-serif;
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+.publication-title .rg-name {
+  color: #1f6fd1;
+}
+
+/* Small ORCID icon after author names */
+.publication-authors a.orcid-link {
+  margin-left: 0.15rem;
+  font-size: 0.85em;
+  color: #a6ce39 !important;
+}
+
+.figure {
+  margin: 0 auto 1.5rem auto;
+  text-align: center;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.figure a {
+  display: block;
+}
+
+.figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #555;
+  text-align: center;
+}
+
+.figure figcaption.is-left {
+  text-align: justify;
+}
+
+.figure-narrow {
+  max-width: 640px;
+}
+
+.zoom-hint {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  color: #8a9099;
+}
+
+.contrib-list li {
+  margin-bottom: 0.6rem;
+}
+
+.pipeline-list li {
+  margin-bottom: 0.6rem;
+}
+
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.fact-tile {
+  background: #fff;
+  border: 1px solid #e3e6ea;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.fact-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7a7f87;
+}
+
+.fact-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #222;
+}
+
+/* Stat tiles for the key study numbers */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.stat-grid .fact-tile {
+  text-align: center;
+  align-items: center;
+  padding: 0.9rem 0.8rem;
+}
+
+.stat-value {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1f6fd1;
+  line-height: 1.2;
+}
+
+.stat-compare {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* Edge legend and relation-type chips */
+.edge-legend {
+  display: inline-block;
+  width: 1.4rem;
+  height: 0.35rem;
+  border-radius: 2px;
+  vertical-align: middle;
+  margin-right: 0.35rem;
+}
+
+.edge-legend.is-topological {
+  background: #e5484d;
+}
+
+.edge-legend.is-semantic {
+  background: #4b7bec;
+}
+
+.relation-group {
+  margin-bottom: 0.75rem;
+}
+
+.relation-group .relation-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.3rem;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tag-list .tag {
+  background: #eaf0fd;
+  color: #2a4fa8;
+  font-style: italic;
+}
+
+.mode-grid {
+  margin-top: 1rem;
+}
+
+.mode-card {
+  background: #fff;
+  border: 1px solid #e3e6ea;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.mode-body {
+  padding: 1rem 1.25rem 1.25rem 1.25rem;
+}
+
+.mode-body .title {
+  margin-bottom: 0.5rem;
+}
+
+.mode-body .title .icon {
+  color: #1f6fd1;
+  margin-right: 0.35rem;
+}
+
+.mode-body p {
+  font-size: 0.95rem;
+}
+
+.mode-body .example-query {
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: #555;
+}
+
+.phase-box {
+  background: #f7f8fa;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  height: 100%;
+}
+
+.section-alt .phase-box {
+  background: #fff;
+  border: 1px solid #e3e6ea;
+}
+
+.task-table {
+  background: transparent;
+  font-size: 0.93rem;
+}
+
+.task-table th {
+  white-space: nowrap;
+  vertical-align: top;
+  color: #3273dc;
+}
+
+.task-table td {
+  vertical-align: top;
+}
+
+.result-col ul {
+  font-size: 0.93rem;
+  margin-left: 1.2rem;
+}
+
+.result-col li {
+  margin-bottom: 0.5rem;
+}
+
+.questionnaire {
+  background: #fff;
+  border: 1px solid #e3e6ea;
+  border-radius: 10px;
+  padding: 0.75rem 1.25rem;
+  margin: 1rem 0 2rem 0;
+  font-size: 0.9rem;
+}
+
+.questionnaire summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.questionnaire .q-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.questionnaire .q-col {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.questionnaire ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.questionnaire li {
+  margin-bottom: 0.35rem;
+}
+
+/* Benchmark / study result tables */
+.table-block {
+  margin-bottom: 2rem;
+}
+
+.table-block .table-caption {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.results-table {
+  background: #fff;
+  font-size: 0.88rem;
+  border: 1px solid #e3e6ea;
+  border-radius: 8px;
+}
+
+.table.results-table th,
+.table.results-table td {
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table.results-table th:first-child,
+.table.results-table td:first-child {
+  text-align: left;
+}
+
+.results-table thead th {
+  background: #f2f4f7;
+}
+
+.results-table tr.is-ours td {
+  background: #eaf3ff;
+  font-weight: 600;
+}
+
+.results-table tr.is-ours-alt td {
+  background: #f5f9ff;
+}
+
+.results-table tr.group-start td {
+  border-top: 2px solid #c9ced6;
+}
+
+.results-table tr.group-label th,
+.results-table tr.group-label th:first-child {
+  background: #f7f8fa;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.results-table .is-best {
+  font-weight: 700;
+  color: #1f6fd1;
+}
+
+.results-table .is-sig {
+  font-weight: 700;
+}
+
+.results-table .cell-sub {
+  display: block;
+  white-space: normal;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: #666;
+}
+
+.quote-list blockquote {
+  font-size: 0.93rem;
+  font-style: italic;
+  padding: 0.6rem 1rem;
+  margin-bottom: 0.6rem;
+  background: #fff;
+  border-left: 4px solid #4b7bec;
+}
+
+.quote-list blockquote .quote-author {
+  font-style: normal;
+  color: #777;
+  font-size: 0.85rem;
+}
+
+.section-subtitle {
+  margin-top: 2.5rem;
+}
+
+.section > .container + .container {
+  margin-top: 1.5rem;
+}
+
+@media screen and (max-width: 768px) {
+  .fact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .questionnaire .q-grid {
+    grid-template-columns: 1fr;
+  }
+}

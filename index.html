@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Project page: RealityGraph, an augmented reality framework that builds a semantic scene graph with rich object relationships from real-world scans, uses it to power a situated user interface agent, and lets users author the graph directly in AR.">
+  <meta name="keywords" content="augmented reality, situated intelligence, spatial intelligence, 3D scene understanding, semantic scene graphs, object relationships, scene graph authoring, LLM agents, Meta Quest 3">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RealityGraph: Semantic Scene Graphs with Rich Object Relationships in Augmented Reality</title>
+
+  <link rel="icon" type="image/svg+xml" href="./static/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./static/images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./static/images/apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="#abstract">Abstract</a>
+      <a class="navbar-item" href="#overview">Overview</a>
+      <a class="navbar-item" href="#framework">Framework</a>
+      <a class="navbar-item" href="#interaction">Interaction</a>
+      <a class="navbar-item" href="#authoring">Authoring</a>
+      <a class="navbar-item" href="#benchmarks">Benchmarks</a>
+      <a class="navbar-item" href="#study-agent">Study 1</a>
+      <a class="navbar-item" href="#study-relationships">Study 2</a>
+      <a class="navbar-item" href="#BibTeX">BibTeX</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================================================================== -->
+<!-- Title                                                                 -->
+<!-- ===================================================================== -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title"><span class="rg-name">RealityGraph</span>: Semantic Scene Graphs with Rich Object Relationships in Augmented Reality</h1>
+          <div class="is-size-5 publication-venue-line">arXiv preprint, 2026</div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Michael Pabst<sup>1,2</sup><a class="orcid-link" href="https://orcid.org/0000-0002-7985-4652" target="_blank" rel="noopener" aria-label="ORCID of Michael Pabst"><i class="ai ai-orcid"></i></a>,</span>
+            <span class="author-block">Jan Kolberg<sup>1</sup><a class="orcid-link" href="https://orcid.org/0009-0006-8106-4429" target="_blank" rel="noopener" aria-label="ORCID of Jan Kolberg"><i class="ai ai-orcid"></i></a>,</span>
+            <span class="author-block">Verena Biener<sup>1</sup><a class="orcid-link" href="https://orcid.org/0000-0002-2856-5076" target="_blank" rel="noopener" aria-label="ORCID of Verena Biener"><i class="ai ai-orcid"></i></a>,</span>
+            <span class="author-block">Thinesh Thiyakesan Ponbagavathi<sup>3</sup><a class="orcid-link" href="https://orcid.org/0009-0009-3920-1233" target="_blank" rel="noopener" aria-label="ORCID of Thinesh Thiyakesan Ponbagavathi"><i class="ai ai-orcid"></i></a>,</span>
+            <span class="author-block">Shohei Mori<sup>1</sup><a class="orcid-link" href="https://orcid.org/0000-0003-0540-7312" target="_blank" rel="noopener" aria-label="ORCID of Shohei Mori"><i class="ai ai-orcid"></i></a>,</span>
+            <span class="author-block">Alina Roitberg<sup>3</sup><a class="orcid-link" href="https://orcid.org/0000-0003-4724-9164" target="_blank" rel="noopener" aria-label="ORCID of Alina Roitberg"><i class="ai ai-orcid"></i></a>,</span>
+            <span class="author-block">Dieter Schmalstieg<sup>1,4</sup><a class="orcid-link" href="https://orcid.org/0000-0003-2813-2235" target="_blank" rel="noopener" aria-label="ORCID of Dieter Schmalstieg"><i class="ai ai-orcid"></i></a></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Visualization Research Center (VISUS), University of Stuttgart, Germany</span><br>
+            <span class="author-block"><sup>2</sup>International Max Planck Research School for Intelligent Systems (IMPRS-IS), Germany</span><br>
+            <span class="author-block"><sup>3</sup>University of Hildesheim, Germany</span><br>
+            <span class="author-block"><sup>4</sup>Graz University of Technology, Austria</span>
+          </div>
+
+          <div class="is-size-6 publication-authors">
+            <span class="author-block"><a href="mailto:michael.pabst@visus.uni-stuttgart.de">michael.pabst@visus.uni-stuttgart.de</a></span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- TODO: add the arXiv URL and uncomment this button once the preprint has an ID.
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" rel="noopener"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              -->
+              <span class="link-block">
+                <a href="#BibTeX" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-quote-right"></i></span>
+                  <span>BibTeX</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- Teaser                                                                -->
+<!-- ===================================================================== -->
+<section class="hero teaser" id="teaser">
+  <div class="container is-max-widescreen">
+    <div class="hero-body">
+      <figure class="figure">
+        <a href="./static/images/teaser.jpg" target="_blank" rel="noopener">
+          <img src="./static/images/teaser.jpg"
+               alt="Three panels in a simulated living room. Middle, Initial Generation: object nodes connected by red topological edges such as 'on top of' and blue semantic edges such as 'operates'. Right, Authoring: a user wearing a headset corrects the graph, deletes a wrong 'belongs to' edge and adds an 'operates' edge between the remote control and the robot. Left, Interaction: the user asks which remote control operates the robot and RealityGraph answers that the remote control on top of the desk operates it.">
+        </a>
+        <figcaption class="is-left">
+          The lifecycle of a semantic scene graph (SSG), illustrated with images from a simulated
+          environment for clarity; the framework itself operates in the physical world.
+          <b>Initial generation</b> (middle): an SSG with topological (red) and semantic (blue)
+          relationships is constructed from 3D scans. <b>Authoring</b> (right): a human user (cyan)
+          refines the SSG, for example by adding a relationship with a hidden object such as the
+          charging cable, deleting a wrongly assigned edge (2), or creating a new relationship between
+          the remote control and the robot (3, yellow). <b>Interaction</b> (left): the user talks to a
+          user interface agent that searches the SSG and highlights the relevant object. Errors
+          detected during interaction (1) can be fixed on the spot, which improves the SSG for
+          subsequent interactions (4).
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- Abstract                                                              -->
+<!-- ===================================================================== -->
+<section class="section" id="abstract">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Augmented reality (AR) requires advanced scene understanding to enable context-awareness
+            and spatially grounded interaction. Scene understanding based on machine learning has made
+            tremendous progress, but its application in AR has been restricted mainly to interaction
+            with individual objects. Multi-object relationships, which are essential for complex tasks
+            and high-level reasoning, have been largely neglected.
+          </p>
+          <p>
+            In this paper, we present RealityGraph, a novel framework that relies on a Semantic Scene
+            Graph (SSG) for context-aware interactions in AR. We leverage foundation models to generate
+            an SSG from real-world observations and ensure that the SSG is rich in representing both
+            objects and their relationships. We evaluate the SSG on various benchmarks, including 3D
+            object segmentation and complex query understanding. RealityGraph outperforms previous
+            approaches, demonstrating its effectiveness in semantic understanding and object retrieval.
+            We demonstrate the versatility of the SSG and, in particular, the stored relationships, for
+            spontaneously performing tasks such as object search, inventorizing, spatial navigation, or
+            remote control.
+          </p>
+          <p>
+            We present results from two exploratory user studies: the first provides qualitative
+            insights into the benefits of an SSG in AR applications, while the second provides
+            quantitative evidence that an SSG offers advantages over a node-only baseline. In addition,
+            we present a situated authoring tool that lets the user inspect and improve the SSG directly
+            in AR. We conducted a quantitative evaluation of our AR authoring tool using a custom
+            dataset, showing that AR-based authoring improves the quality of the SSG.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- At a glance                                                           -->
+<!-- ===================================================================== -->
+<section class="section section-alt" id="overview">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">At a Glance</h2>
+    <div class="columns is-vcentered">
+      <div class="column is-7">
+        <figure class="figure">
+          <a href="./static/images/relationship_visualization.jpg" target="_blank" rel="noopener">
+            <img src="./static/images/relationship_visualization.jpg"
+                 alt="AR view of a robot vacuum cleaner connected by blue 'belongs to' edges to a charging cable hidden in a drawer and a docking station hidden in a shelf; a chat panel shows the agent's answer to 'Which components do I need to charge the robot?'.">
+          </a>
+          <figcaption>
+            Semantic relationships with hidden objects. Asked which components are needed to charge
+            the robot, the agent highlights the relationships between the robot (parent node) and two
+            hidden child nodes: the charging cable and the docking station, both stored in drawers.
+          </figcaption>
+        </figure>
+      </div>
+      <div class="column is-5">
+        <div class="content">
+          <h3 class="title is-5">Contributions</h3>
+          <ul class="contrib-list">
+            <li><b>An AR framework built on a semantic scene graph</b> that stores objects together with topological and semantic relationships and powers a situated user interface agent.</li>
+            <li><b>Evidence that object relationships help</b>: better 3D grounding for the LLM, and faster, more accurate AR tasks for users than a node-only baseline.</li>
+            <li><b>A situated authoring tool</b> for inspecting and correcting the SSG in AR, which measurably improves its quality.</li>
+          </ul>
+        </div>
+        <div class="fact-grid">
+          <div class="fact-tile"><span class="fact-label">Headset</span><span class="fact-value">Meta Quest 3</span></div>
+          <div class="fact-tile"><span class="fact-label">AR client</span><span class="fact-value">Unity, Meta XR SDK</span></div>
+          <div class="fact-tile"><span class="fact-label">Server</span><span class="fact-value">Python, Flask</span></div>
+          <div class="fact-tile"><span class="fact-label">3D scanning</span><span class="fact-value">iPad Pro, Record3D</span></div>
+          <div class="fact-tile"><span class="fact-label">Reasoning</span><span class="fact-value">GPT-4o agents</span></div>
+          <div class="fact-tile"><span class="fact-label">Speech</span><span class="fact-value">Whisper, on-device</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- Framework                                                             -->
+<!-- ===================================================================== -->
+<section class="section" id="framework">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">The RealityGraph Framework</h2>
+  </div>
+  <div class="container is-max-widescreen">
+    <figure class="figure">
+      <a href="./static/images/software_architecture.jpg" target="_blank" rel="noopener">
+        <img src="./static/images/software_architecture.jpg"
+             alt="Architecture diagram. AR environment in Unity with visualization manager, user interface agent, backend manager, SSG manager and audio recording; a Python server holding the SSG and a local LLM; an agent block with spatial search, spatial navigation, object counting, IoT control and multi-room search agents plus tools, router and function calling; and an LLM server with a transcription model and an LLM.">
+      </a>
+      <figcaption>
+        The software architecture is arranged into a client and a server part. The client executes on
+        a mobile AR device such as a Meta Quest 3. The server executes on a stationary computer and
+        includes an LLM server component that runs either locally or in the cloud.
+      </figcaption>
+    </figure>
+  </div>
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-10">
+        <div class="content has-text-justified">
+          <p>
+            The SSG is the shared scene representation that the back-end queries and the AR client
+            visualizes and edits. The client scans the environment and presents guidance; the server
+            generates the SSG and runs the AI services. The user's speech is transcribed and sent to the
+            server, where an <b>agent router</b> forwards the request via <b>function calling</b> to
+            specialized agents, each with its own tools. The agent searches the SSG, which is stored as
+            JSON, and returns the matching node IDs with an explanation that the LLM turns into a
+            user-friendly answer. The client's SSG manager keeps a local copy of the graph and
+            highlights the returned nodes in world space.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="title is-4 has-text-centered section-subtitle">Scene Graph Generation</h3>
+    <div class="columns">
+      <div class="column is-6">
+        <div class="content has-text-justified">
+          <h4 class="title is-5">Nodes</h4>
+          <p>
+            Starting from RGB-D keyframes with 6-DoF poses, RealityGraph builds on the ConceptGraphs
+            pipeline:
+          </p>
+          <ol class="pipeline-list">
+            <li><b>Detect</b> objects with an open-vocabulary detector (YOLO-World).</li>
+            <li><b>Segment</b> them, prompted by the detections (SAM&nbsp;3).</li>
+            <li><b>Embed</b> each object crop with a vision encoder (CLIP).</li>
+            <li><b>Lift to 3D</b> by back-projecting the masks and refining them with DBSCAN, so every node has a point cloud and a feature vector.</li>
+            <li><b>Merge</b> duplicates by geometric and semantic similarity.</li>
+            <li><b>Caption</b> every object with an LLM (GPT-4o).</li>
+          </ol>
+        </div>
+      </div>
+      <div class="column is-6">
+        <div class="content has-text-justified">
+          <h4 class="title is-5">Edges</h4>
+          <p>
+            <span class="edge-legend is-topological"></span><b>Topological edges</b> encode spatial
+            relationships. A dense graph from the 3D bounding-box overlap of all object pairs is pruned,
+            and an MLLM labels each relationship from the object list and an annotated frame (e.g.,
+            <i>on top of</i>, <i>inside</i>).
+          </p>
+          <p>
+            <span class="edge-legend is-semantic"></span><b>Semantic edges</b> encode non-spatial
+            relationships. Given the objects and topological edges, an LLM uses chain-of-thought
+            prompting with feasibility checks (size, function, typical usage) to infer:
+          </p>
+        </div>
+        <div class="relation-group">
+          <div class="relation-label">Affordances</div>
+          <div class="tag-list"><span class="tag">supports</span><span class="tag">contains</span><span class="tag">holds</span><span class="tag">covers</span></div>
+        </div>
+        <div class="relation-group">
+          <div class="relation-label">Functional dependencies</div>
+          <div class="tag-list"><span class="tag">used for</span><span class="tag">interacts</span><span class="tag">controls</span></div>
+        </div>
+        <div class="relation-group">
+          <div class="relation-label">Common-sense relationships</div>
+          <div class="tag-list"><span class="tag">typically near</span><span class="tag">should not be near</span><span class="tag">part of</span><span class="tag">stored in</span></div>
+        </div>
+        <div class="relation-group">
+          <div class="relation-label">Context-dependent relationships</div>
+          <div class="tag-list"><span class="tag">co-occurs with</span><span class="tag">affects visibility of</span><span class="tag">provides access to</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- Interaction                                                           -->
+<!-- ===================================================================== -->
+<section class="section section-alt" id="interaction">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Interacting with the Scene Graph</h2>
+  </div>
+  <div class="container is-max-widescreen">
+    <figure class="figure">
+      <a href="./static/images/user_interface_agent.jpg" target="_blank" rel="noopener">
+        <img src="./static/images/user_interface_agent.jpg"
+             alt="Five AR screenshots: spatial search highlighting an electric blind switch, spatial navigation with a path marker on the floor, object counting with yellow spheres on chairs, IoT control of a desk lamp, and multi-room search with a world-in-miniature model of another room.">
+      </a>
+      <figcaption>Tasks supported by the RealityGraph user interface agent in AR.</figcaption>
+    </figure>
+  </div>
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-10">
+        <div class="content has-text-justified">
+          <p>
+            Users can point at an object to see its label and description, or talk to a
+            <b>user interface agent</b> through a chat panel. The agent handles closed queries
+            (&ldquo;Where is X?&rdquo;, which highlights all instances of X) as well as open ones
+            (&ldquo;I want something sweet to eat&rdquo;). Matching objects are highlighted with a
+            sphere, and relationships relevant to the query, including those involving hidden objects,
+            can be shown as edges. A <b>world in miniature</b>, a scaled-down and simplified copy of the
+            3D scan, gives an overview of larger and multi-room environments.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-multiline is-centered mode-grid">
+      <div class="column is-4">
+        <div class="mode-card"><div class="mode-body">
+          <h3 class="title is-5"><span class="icon"><i class="fas fa-search"></i></span>Spatial Search</h3>
+          <p>Highlights the objects that match a request, including indirect requests that can only be resolved through relationships.</p>
+        </div></div>
+      </div>
+      <div class="column is-4">
+        <div class="mode-card"><div class="mode-body">
+          <h3 class="title is-5"><span class="icon"><i class="fas fa-route"></i></span>Spatial Navigation</h3>
+          <p>Guides the user to a target object along the shortest path, shown as arrows on the floor.</p>
+        </div></div>
+      </div>
+      <div class="column is-4">
+        <div class="mode-card"><div class="mode-body">
+          <h3 class="title is-5"><span class="icon"><i class="fas fa-hashtag"></i></span>Object Counting</h3>
+          <p>Reports how many objects of a given type are in the scene and highlights all of them.</p>
+        </div></div>
+      </div>
+      <div class="column is-4">
+        <div class="mode-card"><div class="mode-body">
+          <h3 class="title is-5"><span class="icon"><i class="fas fa-lightbulb"></i></span>IoT Control</h3>
+          <p>Finds connected devices and controls them, demonstrated with a smart desk lamp (Philips Hue) that can be switched and dimmed via the <i>select</i>, <i>power</i>, and <i>dimming</i> tools.</p>
+        </div></div>
+      </div>
+      <div class="column is-4">
+        <div class="mode-card"><div class="mode-body">
+          <h3 class="title is-5"><span class="icon"><i class="fas fa-door-open"></i></span>Multi-room Search</h3>
+          <p>Searches an aggregated SSG of several rooms; the router picks the room whose SSG best answers the query.</p>
+        </div></div>
+      </div>
+    </div>
+
+    <h3 class="title is-4 has-text-centered section-subtitle">Example: Multi-room Search</h3>
+    <div class="columns is-vcentered">
+      <div class="column is-7">
+        <figure class="figure">
+          <a href="./static/images/multi_room_search.jpg" target="_blank" rel="noopener">
+            <img src="./static/images/multi_room_search.jpg"
+                 alt="Five AR views labeled A to E: a world-in-miniature model of another room linked by edges to a robot vacuum; a chat asking for the robot's remote control; the highlighted cross-room edge; and, after walking into the other room, the remote control highlighted inside a cabinet.">
+          </a>
+        </figure>
+      </div>
+      <div class="column is-5">
+        <div class="content has-text-justified">
+          <ol type="A" class="pipeline-list">
+            <li>Cross-room semantic edges connect an object in the current room, here a robotic vacuum cleaner, to its parts in another room, shown as a world in miniature.</li>
+            <li>The user asks the agent to find the robot's remote control.</li>
+            <li>The agent highlights the relevant cross-room edge and both connected nodes.</li>
+            <li>After entering the other room, the user sees the highlighted node in the real environment,</li>
+            <li>and finds the remote control inside the cabinet.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- Authoring                                                             -->
+<!-- ===================================================================== -->
+<section class="section" id="authoring">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Situated Scene Graph Authoring</h2>
+    <div class="columns is-vcentered">
+      <div class="column is-7">
+        <figure class="figure">
+          <a href="./static/images/ar_ssg_authoring_interface.jpg" target="_blank" rel="noopener">
+            <img src="./static/images/ar_ssg_authoring_interface.jpg"
+                 alt="AR view of a seminar room overlaid with colored nodes and edges; an edit panel shows the edge 'projector controller operates projector' with a relationship dropdown and buttons to switch subject and object, delete the edge, or finish editing.">
+          </a>
+          <figcaption>The AR authoring interface overlays the SSG as a 3D node-and-link diagram.</figcaption>
+        </figure>
+      </div>
+      <div class="column is-5">
+        <div class="content has-text-justified">
+          <p>
+            Automatic SSG generation is never perfect, so users can fix the graph where they spot a
+            problem: in place, in AR.
+          </p>
+          <ul class="contrib-list">
+            <li><b>Confirm</b> correct nodes and edges.</li>
+            <li><b>Update</b> tags, captions, positions (by dragging the node), relationship types, and subject/object order, e.g., &ldquo;table on top of laptop&rdquo; &rarr; &ldquo;laptop on top of table&rdquo;.</li>
+            <li><b>Create</b> new nodes and edges.</li>
+            <li><b>Delete</b> wrong nodes and edges.</li>
+          </ul>
+          <p>
+            A toolbar creates elements, view filters reduce clutter by element type, and a virtual
+            keyboard edits tags and captions. Editing can be interleaved with normal use: when the agent
+            gives a wrong or incomplete answer, the user corrects the graph on the spot.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container is-max-widescreen">
+    <figure class="figure">
+      <a href="./static/images/hitl_authoring.jpg" target="_blank" rel="noopener">
+        <img src="./static/images/hitl_authoring.jpg"
+             alt="Six AR views labeled A to F in an office: the agent cannot say which input device controls a wall light panel; the user tries input devices; wrong edges are visible; the user edits the edge in the authoring panel; the agent now answers that a red buzzer controls the light panel; the corrected edge is highlighted.">
+      </a>
+      <figcaption class="is-left">
+        Human-in-the-loop authoring. (A) The requested parent&ndash;child relation is missing from the
+        SSG. (B) By trial and error with the input devices, the user identifies the correct parent
+        node, the red buzzer. (C) Incorrect semantic edges are detected in the authoring interface.
+        (D) The user removes the incorrect edges and adds the correct one. (E) The agent visualizes the
+        corrected relation. (F) The correct semantic edge is highlighted, so the user can control the
+        child node, a lamp, through its parent node. The corrected relation is kept for later
+        interactions.
+        <span class="zoom-hint">Click a figure to open it at full resolution.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- Technical evaluation                                                  -->
+<!-- ===================================================================== -->
+<section class="section section-alt" id="benchmarks">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Technical Evaluation</h2>
+    <div class="columns is-centered">
+      <div class="column is-10">
+        <div class="content has-text-justified">
+          <p>
+            We evaluate how well the SSG encodes geometry and semantics and how well it answers complex
+            queries. All grounding baselines and RealityGraph use GPT-4o; rows marked GPT-5.1 show the
+            effect of a newer model.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns">
+      <div class="column is-6">
+        <div class="table-block">
+          <h3 class="title is-5 has-text-centered">Open-vocabulary 3D semantic segmentation</h3>
+          <p class="table-caption">Replica, 8 scenes; mAcc and F-mIoU in %.</p>
+          <div class="table-container">
+            <table class="table is-fullwidth is-narrow results-table">
+              <thead><tr><th>Method</th><th>mAcc</th><th>F-mIoU</th></tr></thead>
+              <tbody>
+                <tr><td>MaskClip</td><td>4.53</td><td>0.94</td></tr>
+                <tr><td>Mask2former + CLIP</td><td>10.42</td><td>13.11</td></tr>
+                <tr><td>ConceptFusion</td><td>24.16</td><td>31.31</td></tr>
+                <tr><td>ConceptFusion + SAM</td><td>31.53</td><td>38.70</td></tr>
+                <tr><td>ConceptGraphs</td><td>40.63</td><td>35.95</td></tr>
+                <tr><td>ConceptGraphs-Detector</td><td>38.72</td><td>35.82</td></tr>
+                <tr><td>BBQ</td><td>42.76</td><td>44.53</td></tr>
+                <tr class="is-ours"><td>RealityGraph (ours)</td><td>43.47</td><td>55.28</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="column is-6">
+        <div class="table-block">
+          <h3 class="title is-5 has-text-centered">3D object grounding on ScanRefer</h3>
+          <p class="table-caption">8 ScanNet scenes, 720 queries; accuracy at IoU 0.25 / 0.5 in %.</p>
+          <div class="table-container">
+            <table class="table is-fullwidth is-narrow results-table">
+              <thead><tr><th>Method</th><th>A@0.25</th><th>A@0.5</th></tr></thead>
+              <tbody>
+                <tr><td>LERF</td><td>4.4</td><td>0.3</td></tr>
+                <tr><td>OpenScene</td><td>13.0</td><td>5.1</td></tr>
+                <tr><td>LLM-Grounder</td><td>17.1</td><td>5.3</td></tr>
+                <tr><td>BBQ</td><td>19.4</td><td>11.6</td></tr>
+                <tr class="is-ours"><td>RealityGraph (ours)</td><td>56.5</td><td>36.1</td></tr>
+                <tr class="is-ours-alt"><td>RealityGraph (ours, GPT-5.1)</td><td>60.1</td><td>36.9</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-block">
+      <h3 class="title is-5 has-text-centered">3D object grounding on Nr3D and Sr3D+</h3>
+      <p class="table-caption">Scene subset used by BBQ (699 Nr3D and 661 Sr3D+ queries); accuracy at IoU 0.1 / 0.25 in %.</p>
+      <div class="table-container">
+        <table class="table is-fullwidth is-narrow results-table">
+          <thead>
+            <tr>
+              <th rowspan="2">Method</th>
+              <th colspan="2">Overall</th><th colspan="2">Easy</th><th colspan="2">Hard</th>
+              <th colspan="2">View dep.</th><th colspan="2">View indep.</th>
+            </tr>
+            <tr>
+              <th>A@0.1</th><th>A@0.25</th><th>A@0.1</th><th>A@0.25</th><th>A@0.1</th><th>A@0.25</th>
+              <th>A@0.1</th><th>A@0.25</th><th>A@0.1</th><th>A@0.25</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-label"><th colspan="11">Nr3D</th></tr>
+            <tr><td>OpenFusion</td><td>10.7</td><td>1.4</td><td>12.9</td><td>1.4</td><td>5.1</td><td>1.5</td><td>8.5</td><td>0.0</td><td>11.4</td><td>1.9</td></tr>
+            <tr><td>ConceptGraphs</td><td>16.0</td><td>7.2</td><td>18.7</td><td>9.2</td><td>9.1</td><td>2.0</td><td>12.7</td><td>4.2</td><td>17.0</td><td>8.1</td></tr>
+            <tr><td>BBQ</td><td>28.3</td><td>19.0</td><td>30.5</td><td>21.3</td><td>22.8</td><td>13.2</td><td>23.6</td><td>18.2</td><td>29.8</td><td>19.3</td></tr>
+            <tr class="is-ours"><td>RealityGraph (ours)</td><td>46.9</td><td>39.8</td><td>49.8</td><td>43.0</td><td>39.6</td><td>31.5</td><td>49.7</td><td>41.8</td><td>46.1</td><td>39.1</td></tr>
+            <tr class="is-ours-alt"><td>RealityGraph (ours, GPT-5.1)</td><td>45.9</td><td>40.1</td><td>50.2</td><td>44.8</td><td>35.0</td><td>27.9</td><td>45.5</td><td>38.2</td><td>46.1</td><td>40.6</td></tr>
+            <tr class="group-label"><th colspan="11">Sr3D+</th></tr>
+            <tr><td>OpenFusion</td><td>12.6</td><td>2.4</td><td>14.0</td><td>2.4</td><td>1.3</td><td>1.3</td><td>3.8</td><td>2.5</td><td>13.7</td><td>2.4</td></tr>
+            <tr><td>ConceptGraphs</td><td>13.3</td><td>6.2</td><td>13.0</td><td>6.8</td><td>16.0</td><td>1.3</td><td>15.2</td><td>5.1</td><td>13.1</td><td>6.4</td></tr>
+            <tr><td>BBQ</td><td>34.2</td><td>22.7</td><td>34.3</td><td>22.7</td><td>33.3</td><td>22.7</td><td>32.9</td><td>20.3</td><td>34.4</td><td>23.0</td></tr>
+            <tr class="is-ours"><td>RealityGraph (ours)</td><td>46.3</td><td>43.1</td><td>45.6</td><td>42.7</td><td>52.0</td><td>46.7</td><td>46.8</td><td>44.3</td><td>46.2</td><td>43.0</td></tr>
+            <tr class="is-ours-alt"><td>RealityGraph (ours, GPT-5.1)</td><td>47.2</td><td>44.5</td><td>45.9</td><td>43.5</td><td>57.3</td><td>52.0</td><td>45.6</td><td>43.0</td><td>47.4</td><td>44.7</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="table-block">
+      <h3 class="title is-5 has-text-centered">Do relationships help retrieval?</h3>
+      <p class="table-caption">
+        Edge ablation on Nr3D with ground-truth objects, Recall@1 in %. &ldquo;MLLM (<i>n</i>)&rdquo;
+        passes <i>n</i> image frames plus the object list directly to the model. Bold marks the best
+        value per model.
+      </p>
+      <div class="table-container">
+        <table class="table is-fullwidth is-narrow results-table">
+          <thead>
+            <tr><th>Method</th><th>Model</th><th>Edges</th><th>Overall</th><th>Easy</th><th>Hard</th><th>View dep.</th><th>View indep.</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>MLLM (30)</td><td>Llama 4 Maverick</td><td>&ndash;</td><td>38.3</td><td>43.2</td><td>25.5</td><td>34.1</td><td>39.5</td></tr>
+            <tr><td>RealityGraph</td><td>Llama 4 Maverick</td><td>none</td><td>63.6</td><td>69.5</td><td>48.4</td><td>47.6</td><td>68.6</td></tr>
+            <tr><td>RealityGraph</td><td>Llama 4 Maverick</td><td>topological</td><td class="is-best">71.9</td><td class="is-best">78.1</td><td>55.7</td><td class="is-best">54.9</td><td>77.2</td></tr>
+            <tr><td>RealityGraph</td><td>Llama 4 Maverick</td><td>semantic</td><td>69.0</td><td>73.9</td><td>56.2</td><td>50.6</td><td>74.7</td></tr>
+            <tr class="is-ours-alt"><td>RealityGraph</td><td>Llama 4 Maverick</td><td>topological + semantic</td><td>71.2</td><td>76.1</td><td class="is-best">58.3</td><td>50.6</td><td class="is-best">77.6</td></tr>
+            <tr class="group-start"><td>MLLM (30)</td><td>GPT-5.1</td><td>&ndash;</td><td>45.2</td><td>51.4</td><td>29.2</td><td>39.0</td><td>47.1</td></tr>
+            <tr><td>MLLM (200)</td><td>GPT-5.1</td><td>&ndash;</td><td>44.3</td><td>51.2</td><td>26.6</td><td>42.1</td><td>45.1</td></tr>
+            <tr><td>RealityGraph</td><td>GPT-5.1</td><td>none</td><td>68.4</td><td>74.9</td><td>51.6</td><td>53.0</td><td>73.2</td></tr>
+            <tr><td>RealityGraph</td><td>GPT-5.1</td><td>topological</td><td>74.1</td><td class="is-best">80.5</td><td>57.3</td><td>61.0</td><td>78.1</td></tr>
+            <tr><td>RealityGraph</td><td>GPT-5.1</td><td>semantic</td><td>72.6</td><td>78.9</td><td>56.2</td><td>61.0</td><td>76.2</td></tr>
+            <tr class="is-ours-alt"><td>RealityGraph</td><td>GPT-5.1</td><td>topological + semantic</td><td class="is-best">75.5</td><td>80.3</td><td class="is-best">63.0</td><td class="is-best">62.2</td><td class="is-best">79.7</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="columns is-centered">
+        <div class="column is-10">
+          <div class="content has-text-justified">
+            <p>
+              A consistent 3D scene representation beats feeding images to an MLLM by a large margin,
+              even with 200 frames. Adding edges helps further, because many objects share a label and
+              relationships are needed to tell instances apart. With GPT-5.1, combining topological and
+              semantic edges gives the best overall recall; with Llama 4 Maverick, the combination is
+              best on hard and view-independent queries.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container is-max-widescreen">
+    <figure class="figure">
+      <a href="./static/images/qual_results_ssg.jpg" target="_blank" rel="noopener">
+        <img src="./static/images/qual_results_ssg.jpg"
+             alt="FunGraph3D kitchen scene. For the query 'I need some water for the coffee maker', the SSG links the coffee maker via the semantic edge 'can be filled at' to the kitchen sink, which has a faucet 'mounted on' it.">
+      </a>
+      <figcaption>
+        Qualitative 3D grounding on FunGraph3D: the model combines a semantic edge (the coffee maker
+        <i>can be filled at</i> the kitchen sink) with a topological edge (a faucet is <i>mounted on</i>
+        the sink) to answer &ldquo;I need some water for the coffee maker.&rdquo;
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="container is-max-desktop">
+    <h3 class="title is-4 has-text-centered section-subtitle">Does authoring improve the SSG?</h3>
+    <div class="columns is-centered">
+      <div class="column is-10">
+        <div class="content has-text-justified">
+          <p>
+            Twelve participants (aged 22&ndash;39) edited the automatically generated SSG directly in
+            AR, in two rooms: <i>Seminar</i> (41.1&nbsp;m&sup2;, 64 objects) and <i>Meeting</i>
+            (15.6&nbsp;m&sup2;, 26 objects). A template-based question-answering pipeline, filtered by
+            an LLM and by hand, asked cardinality, spatial, retrieval, and semantic-reasoning questions
+            about each graph. Authoring significantly improved the average Recall@1 in both rooms. Edges
+            were used to answer 78.8% (Seminar) and 62.0% (Meeting) of the non-counting questions.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="table-block">
+      <p class="table-caption">
+        Recall@1 of the SSG after AR authoring (mean, &sigma;, <i>p</i>, effect size) vs. without
+        authoring. Bold <i>p</i>-values are significant; <i>d</i>: Cohen's d (t-test), <i>r</i>:
+        rank-biserial correlation (Wilcoxon).
+      </p>
+      <div class="table-container">
+        <table class="table is-fullwidth is-narrow results-table">
+          <thead>
+            <tr><th>Room</th><th>Authoring</th><th>Cardinality</th><th>Spatial</th><th>Retrieval</th><th>Semantic</th><th>Average</th></tr>
+          </thead>
+          <tbody>
+            <tr class="is-ours-alt">
+              <td>Seminar</td><td>AR</td>
+              <td>0.47<span class="cell-sub">&sigma;&nbsp;0.14<br><span class="is-sig">p&nbsp;=&nbsp;0.008</span>, d&nbsp;=&nbsp;1.73</span></td>
+              <td>0.76<span class="cell-sub">&sigma;&nbsp;0.11<br>p&nbsp;=&nbsp;0.102, d&nbsp;=&nbsp;0.816</span></td>
+              <td>0.81<span class="cell-sub">&sigma;&nbsp;0.13<br><span class="is-sig">p&nbsp;=&nbsp;0.031</span>, r&nbsp;=&nbsp;1.0</span></td>
+              <td>0.77<span class="cell-sub">&sigma;&nbsp;0.24<br><span class="is-sig">p&nbsp;=&nbsp;0.008</span>, d&nbsp;=&nbsp;1.74</span></td>
+              <td>0.70<span class="cell-sub">&sigma;&nbsp;0.13<br><span class="is-sig">p&nbsp;=&nbsp;0.003</span>, d&nbsp;=&nbsp;2.24</span></td>
+            </tr>
+            <tr><td>Seminar</td><td>none</td><td>0.23</td><td>0.67</td><td>0.42</td><td>0.36</td><td>0.42</td></tr>
+            <tr class="is-ours-alt group-start">
+              <td>Meeting</td><td>AR</td>
+              <td>0.63<span class="cell-sub">&sigma;&nbsp;0.16<br><span class="is-sig">p&nbsp;=&nbsp;0.004</span>, d&nbsp;=&nbsp;2.04</span></td>
+              <td>0.68<span class="cell-sub">&sigma;&nbsp;0.13<br>p&nbsp;=&nbsp;0.809, d&nbsp;=&nbsp;0.104</span></td>
+              <td>0.84<span class="cell-sub">&sigma;&nbsp;0.08<br><span class="is-sig">p&nbsp;=&nbsp;0.030</span>, d&nbsp;=&nbsp;1.22</span></td>
+              <td>0.77<span class="cell-sub">&sigma;&nbsp;0.12<br>p&nbsp;=&nbsp;0.174, r&nbsp;=&nbsp;&minus;1.0</span></td>
+              <td>0.73<span class="cell-sub">&sigma;&nbsp;0.07<br><span class="is-sig">p&nbsp;=&nbsp;0.032</span>, d&nbsp;=&nbsp;1.20</span></td>
+            </tr>
+            <tr><td>Meeting</td><td>none</td><td>0.30</td><td>0.67</td><td>0.75</td><td>0.88</td><td>0.65</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- User study 1: user interface agent                                    -->
+<!-- ===================================================================== -->
+<section class="section" id="study-agent">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">User Study 1: The AR User Interface Agent</h2>
+    <div class="columns">
+      <div class="column is-5">
+        <div class="content has-text-justified">
+          <p>
+            In an exploratory study, 12 participants (aged 21&ndash;38) used the agent in a seminar room
+            to solve five tasks. After a tutorial, they rated each task on a simplified HALIE
+            questionnaire (helpfulness, efficiency, information retrieval, confidence and trust,
+            usability), completed the full HALIE survey, and took part in a short interview.
+          </p>
+        </div>
+      </div>
+      <div class="column is-7">
+        <div class="phase-box">
+          <h3 class="title is-5">Tasks</h3>
+          <table class="table is-fullwidth is-narrow task-table">
+            <tbody>
+              <tr><th>T1</th><td><b>Spatial search</b> for targets via indirect requests, e.g., the object that controls the window blinds.</td></tr>
+              <tr><th>T2</th><td><b>Spatial navigation</b> to a single object along a visualized path.</td></tr>
+              <tr><th>T3</th><td><b>Object counting</b> of speakers, monitors, and laptops.</td></tr>
+              <tr><th>T4</th><td><b>IoT control</b>: locate a smart lamp, switch it on, dim it from 100% to 50%, and switch it off by voice.</td></tr>
+              <tr><th>T5</th><td><b>Multi-room search</b> for an object that is only available in another room, using the world in miniature.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-vcentered">
+      <div class="column is-6">
+        <figure class="figure">
+          <img src="./static/images/halie_task_survey.png"
+               alt="Stacked Likert bar charts for tasks T1 to T5 and questions A to E, dominated by agree and strongly agree.">
+          <figcaption>
+            Simplified HALIE survey per task. A: helpfulness, B: efficiency, C: information retrieval,
+            D: user confidence and trust, E: interaction quality and usability.
+          </figcaption>
+        </figure>
+      </div>
+      <div class="column is-6">
+        <figure class="figure">
+          <img src="./static/images/halie_survey.png"
+               alt="Stacked Likert bar charts for the HALIE subscales, dominated by agree and strongly agree.">
+          <figcaption>
+            HALIE survey. H: helpfulness, J: enjoyment, S: satisfaction, R: responsiveness, E1&ndash;E4:
+            ease of use for interaction and support, search, navigation and exploration, and
+            controlling physical objects.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="columns">
+      <div class="column is-5">
+        <div class="stat-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0;">
+          <div class="fact-tile"><span class="stat-value">89%</span><span class="stat-compare">agree or strongly agree<br>(task survey)</span></div>
+          <div class="fact-tile"><span class="stat-value">89.6%</span><span class="stat-compare">agree or strongly agree<br>(HALIE survey)</span></div>
+        </div>
+        <div class="content has-text-justified">
+          <p>
+            Participants described the tool as helpful, accurate, and supportive. Some spoke more slowly
+            over time because speech transcription occasionally failed, and one suggested an extra
+            visual or acoustic cue for highlighted objects outside the field of view.
+          </p>
+        </div>
+      </div>
+      <div class="column is-7">
+        <div class="content quote-list">
+          <blockquote>&ldquo;It can easily find objects that could otherwise be ignored.&rdquo; <span class="quote-author">&mdash; P9</span></blockquote>
+          <blockquote>&ldquo;It highlights the objects, gives information about specified objects, and also navigates to them.&rdquo; <span class="quote-author">&mdash; P5</span></blockquote>
+          <blockquote>&ldquo;The interaction becomes smoother with [more] tasks, as with every task, you can understand how to command the AI tool better.&rdquo; <span class="quote-author">&mdash; P8</span></blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- User study 2: object relationships                                    -->
+<!-- ===================================================================== -->
+<section class="section section-alt" id="study-relationships">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">User Study 2: Object Relationships in AR</h2>
+    <div class="columns is-centered">
+      <div class="column is-10">
+        <div class="content has-text-justified">
+          <p>
+            Do visible relationships help users? In a within-subjects study with 16 participants (aged
+            23&ndash;40), we compared the full <b>node+edge</b> interface with a <b>node-only</b>
+            baseline on two association tasks, with task and condition order counterbalanced. The
+            availability of relationship information and its visualization are evaluated together.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns">
+      <div class="column is-6">
+        <div class="phase-box">
+          <figure class="figure">
+            <img src="./static/images/dev_assoc_rel_study.jpg"
+                 alt="A participant wearing an AR headset stands at a desk in an office equipped with lamps, fans, a wall light panel and other IoT devices.">
+          </figure>
+          <h3 class="title is-5">T1 &middot; Device-to-device association</h3>
+          <p>
+            In an office with 10 input devices (e.g., buttons, remote controls) and 20 IoT output
+            devices (e.g., lamps, fans, photo frames), participants found out which outputs each input
+            controls and reported the resulting state changes.
+          </p>
+        </div>
+      </div>
+      <div class="column is-6">
+        <div class="phase-box">
+          <figure class="figure">
+            <img src="./static/images/obj_part_rel_study.jpg"
+                 alt="A participant wearing an AR headset kneels in a living-room-style environment with cabinets, drawers, a shelf and a robot vacuum cleaner on the floor.">
+          </figure>
+          <h3 class="title is-5">T2 &middot; Object-part association</h3>
+          <p>
+            In a living room, participants identified the nine parts of an electronic device (a
+            cleaning robot or a mixer), such as its remote control, filter, or charging cable, some of
+            them hidden in cabinets and drawers.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="fact-tile">
+        <span class="fact-label">T1 completion time</span>
+        <span class="stat-value">808&nbsp;s</span>
+        <span class="stat-compare">vs. 996&nbsp;s node-only<br><i>p</i> = 0.013</span>
+      </div>
+      <div class="fact-tile">
+        <span class="fact-label">T2 completion time</span>
+        <span class="stat-value">215&nbsp;s</span>
+        <span class="stat-compare">vs. 369&nbsp;s node-only<br><i>p</i> = 0.001</span>
+      </div>
+      <div class="fact-tile">
+        <span class="fact-label">F1 score (T1 / T2)</span>
+        <span class="stat-value">0.99 / 1.00</span>
+        <span class="stat-compare">vs. 0.84 / 0.80 node-only<br><i>p</i> &lt; 0.001</span>
+      </div>
+      <div class="fact-tile">
+        <span class="fact-label">Preference</span>
+        <span class="stat-value">16 / 16</span>
+        <span class="stat-compare">participants preferred<br>node+edge on every item</span>
+      </div>
+    </div>
+
+    <div class="columns">
+      <div class="column is-7">
+        <div class="table-block">
+          <h3 class="title is-5 has-text-centered">NASA-TLX</h3>
+          <p class="table-caption">
+            Mean (&sigma;), 0&ndash;100. Lower is better, except performance (inverted, higher is
+            better). All differences are significant (Wilcoxon, <i>p</i> &le; 0.009).
+          </p>
+          <div class="table-container">
+            <table class="table is-fullwidth is-narrow results-table">
+              <thead>
+                <tr><th rowspan="2">Subscale</th><th colspan="2">Task 1</th><th colspan="2">Task 2</th></tr>
+                <tr><th>node+edge</th><th>node-only</th><th>node+edge</th><th>node-only</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Mental demand</td><td class="is-best">23.8 (13.6)</td><td>58.8 (24.7)</td><td class="is-best">16.3 (12.0)</td><td>51.9 (27.6)</td></tr>
+                <tr><td>Physical demand</td><td class="is-best">30.0 (18.6)</td><td>56.9 (30.3)</td><td class="is-best">19.4 (16.9)</td><td>54.4 (34.6)</td></tr>
+                <tr><td>Temporal demand</td><td class="is-best">19.4 (14.4)</td><td>40.0 (28.0)</td><td class="is-best">15.0 (14.6)</td><td>36.9 (26.8)</td></tr>
+                <tr><td>Effort</td><td class="is-best">28.1 (18.3)</td><td>70.0 (23.4)</td><td class="is-best">20.6 (18.4)</td><td>60.6 (27.7)</td></tr>
+                <tr><td>Frustration</td><td class="is-best">13.8 (10.2)</td><td>40.0 (28.5)</td><td class="is-best">8.75 (8.06)</td><td>41.25 (27.54)</td></tr>
+                <tr><td>Performance</td><td class="is-best">87.5 (10.6)</td><td>55.0 (26.8)</td><td class="is-best">94.4 (7.27)</td><td>60.0 (25.94)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="column is-5">
+        <div class="table-block">
+          <h3 class="title is-5 has-text-centered">Success and error rates</h3>
+          <p class="table-caption">
+            Mean (&sigma;). Recall and F1 are significantly higher with edges in both tasks
+            (<i>p</i> &lt; 0.001); precision only in T2 (<i>p</i> = 0.036).
+          </p>
+          <div class="table-container">
+            <table class="table is-fullwidth is-narrow results-table">
+              <thead>
+                <tr><th rowspan="2"></th><th colspan="2">Task 1</th><th colspan="2">Task 2</th></tr>
+                <tr><th>node+<br>edge</th><th>node-<br>only</th><th>node+<br>edge</th><th>node-<br>only</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Recall</td><td>0.99<span class="cell-sub">(0.02)</span></td><td>0.74<span class="cell-sub">(0.14)</span></td><td>0.99<span class="cell-sub">(0.03)</span></td><td>0.75<span class="cell-sub">(0.16)</span></td></tr>
+                <tr><td>Precision</td><td>0.99<span class="cell-sub">(0.02)</span></td><td>0.98<span class="cell-sub">(0.03)</span></td><td>1.00<span class="cell-sub">(0.00)</span></td><td>0.89<span class="cell-sub">(0.19)</span></td></tr>
+                <tr><td>F1</td><td>0.99<span class="cell-sub">(0.02)</span></td><td>0.84<span class="cell-sub">(0.10)</span></td><td>1.00<span class="cell-sub">(0.01)</span></td><td>0.80<span class="cell-sub">(0.14)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <details class="questionnaire">
+      <summary>SSG questionnaire (Q1&ndash;Q10): node+edge was rated significantly higher on all items</summary>
+      <div class="table-container" style="margin-top: 0.75rem;">
+        <table class="table is-fullwidth is-narrow results-table">
+          <thead>
+            <tr><th rowspan="2">Item</th><th colspan="3">Task 1</th><th colspan="3">Task 2</th></tr>
+            <tr><th>node+edge</th><th>node-only</th><th><i>p</i>, <i>r</i></th><th>node+edge</th><th>node-only</th><th><i>p</i>, <i>r</i></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Q1 Task support</td><td>4.75 (0.45)</td><td>3.13 (1.03)</td><td>&lt;0.001, 1.0</td><td>4.81 (0.40)</td><td>3.56 (0.89)</td><td>0.001, 1.0</td></tr>
+            <tr><td>Q2 Learnability</td><td>4.63 (0.50)</td><td>3.56 (1.09)</td><td>0.005, 1.0</td><td>4.75 (0.45)</td><td>3.75 (1.07)</td><td>0.006, 0.89</td></tr>
+            <tr><td>Q3 Object relevance</td><td>4.69 (0.48)</td><td>2.56 (1.03)</td><td>&lt;0.001, 1.0</td><td>4.69 (0.79)</td><td>2.56 (1.32)</td><td>&lt;0.001, 1.0</td></tr>
+            <tr><td>Q4 Relationship understanding</td><td>4.69 (0.48)</td><td>2.19 (1.11)</td><td>&lt;0.001, 1.0</td><td>4.44 (0.73)</td><td>2.19 (0.98)</td><td>&lt;0.001, 1.0</td></tr>
+            <tr><td>Q5 Scene and task context</td><td>4.31 (0.60)</td><td>2.81 (1.33)</td><td>&lt;0.01, 1.0</td><td>4.38 (0.62)</td><td>3.06 (0.85)</td><td>0.001, 1.0</td></tr>
+            <tr><td>Q6 Decision support</td><td>4.50 (0.73)</td><td>2.44 (1.15)</td><td>0.002, 1.0</td><td>4.44 (0.63)</td><td>2.50 (0.97)</td><td>0.001, 0.95</td></tr>
+            <tr><td>Q7 Task speed</td><td>4.63 (0.62)</td><td>2.38 (1.36)</td><td>&lt;0.001, 1.0</td><td>4.69 (0.48)</td><td>2.63 (1.26)</td><td>&lt;0.001, 1.0</td></tr>
+            <tr><td>Q8 Task precision and effectiveness</td><td>4.81 (0.40)</td><td>2.50 (1.16)</td><td>&lt;0.001, 1.0</td><td>4.75 (0.45)</td><td>2.63 (1.20)</td><td>&lt;0.001, 1.0</td></tr>
+            <tr><td>Q9 Visual information load</td><td>4.06 (0.57)</td><td>3.50 (0.97)</td><td>0.05, 0.57</td><td>4.44 (0.51)</td><td>3.38 (0.96)</td><td>0.005, 1.0</td></tr>
+            <tr><td>Q10 Overall satisfaction</td><td>4.50 (0.52)</td><td>2.63 (1.20)</td><td>&lt;0.001, 1.0</td><td>4.56 (0.51)</td><td>2.88 (0.96)</td><td>&lt;0.001, 1.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="is-size-7">5-point Likert scale, mean (&sigma;); Wilcoxon signed-rank tests with rank-biserial correlation <i>r</i>.</p>
+    </details>
+
+    <h3 class="title is-4 has-text-centered section-subtitle">What participants said</h3>
+    <div class="columns">
+      <div class="column is-4">
+        <div class="content result-col">
+          <h4 class="title is-5">Relationships become visible</h4>
+          <ul>
+            <li>Edges let participants &ldquo;see&rdquo; which devices and parts belong together.</li>
+            <li>Without edges, they inspected objects one by one, searched all nodes, or walked around the room, and could overlook relevant objects.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="column is-4">
+        <div class="content result-col">
+          <h4 class="title is-5">Visualization</h4>
+          <ul>
+            <li>Clear in the tested scenes, especially when edges were filtered to the selected parent object.</li>
+            <li>Half of the participants warned that showing many edges at once causes clutter; ideas included adaptive edge thickness and numbered edges for sequences.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="column is-4">
+        <div class="content result-col">
+          <h4 class="title is-5">Application ideas</h4>
+          <ul>
+            <li>Smart homes and IoT, assembly, factories and production lines, supermarkets and kitchens.</li>
+            <li>Museums, libraries, building navigation, and facility management.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- Design implications                                                   -->
+<!-- ===================================================================== -->
+<section class="section" id="implications">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Design Implications</h2>
+    <div class="columns">
+      <div class="column is-4">
+        <div class="phase-box">
+          <h3 class="title is-5">Use relationships for situated assistance</h3>
+          <p>
+            An SSG with rich object relationships is a powerful representation for tasks that require
+            relational reasoning, especially when combined with task-dependent visualizations.
+          </p>
+        </div>
+      </div>
+      <div class="column is-4">
+        <div class="phase-box">
+          <h3 class="title is-5">Add an authoring layer</h3>
+          <p>
+            Automatic SSG generation remains error-prone, so SSG systems should support human-in-the-loop
+            corrections, both one-time fixes and continuous refinement during interaction.
+          </p>
+        </div>
+      </div>
+      <div class="column is-4">
+        <div class="phase-box">
+          <h3 class="title is-5">Show the right relationships</h3>
+          <p>
+            Topological relations mostly serve LLM reasoning, since humans infer them easily. Functional
+            relations help users. Show relationships selectively, based on interaction and query
+            relevance, to avoid clutter.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- Conclusion                                                            -->
+<!-- ===================================================================== -->
+<section class="section section-alt" id="conclusion">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Conclusion and Future Work</h2>
+        <div class="content has-text-justified">
+          <p>
+            RealityGraph is an AR pipeline that uses an SSG with topological and semantic edges to power
+            an intelligent user interface agent. It outperforms prior approaches on open-vocabulary 3D
+            segmentation and 3D object grounding, and its situated authoring interface improves the
+            quality of the graph. Users completed spatial search, navigation, object counting, device
+            control, and multi-room search tasks with the agent, and AR interfaces that show object
+            relationships significantly outperformed a node-only baseline in task completion and
+            assistance.
+          </p>
+          <p>
+            Future work includes updating the SSG dynamically as the physical environment changes,
+            scaling authoring to larger environments through collaborative or semi-automatic correction,
+            overcoming the LLM context-window limit for large graphs, studying more diverse participant
+            groups, and separating the effects of relationship information for the LLM from their
+            visualization for the user.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- BibTeX                                                                -->
+<!-- ===================================================================== -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <!-- TODO: add eprint = {XXXX.XXXXX} and archivePrefix = {arXiv} once the arXiv ID is known. -->
+    <pre><code>@article{pabst2026realitygraph,
+  author  = {Pabst, Michael and Kolberg, Jan and Biener, Verena and Thiyakesan Ponbagavathi, Thinesh and Mori, Shohei and Roitberg, Alina and Schmalstieg, Dieter},
+  title   = {RealityGraph: Semantic Scene Graphs with Rich Object Relationships in Augmented Reality},
+  journal = {arXiv preprint},
+  year    = {2026},
+}</code></pre>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- Acknowledgments                                                       -->
+<!-- ===================================================================== -->
+<section class="section section-alt" id="acknowledgments">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-4">Acknowledgments</h2>
+        <div class="content has-text-justified is-size-6">
+          <p>
+            We thank the International Max Planck Research School for Intelligent Systems (IMPRS-IS) for
+            supporting Michael Pabst. This work was supported by the Alexander von Humboldt Foundation
+            funded by the German Federal Ministry of Research, Technology and Space, and the German
+            Research Foundation DFG (495135767, 390831618).
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>
+            Project page for <i>RealityGraph: Semantic Scene Graphs with Rich Object Relationships in Augmented Reality</i>.
+          </p>
+          <p class="is-size-7">
+            This page is based on the <a href="https://nerfies.github.io/" target="_blank" rel="noopener">Nerfies</a>
+            project page template, licensed under
+            <a href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
